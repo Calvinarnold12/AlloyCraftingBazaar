@@ -12,5 +12,7 @@
 
     <!-- true = copy the DLL into the profile after each build. -->
     <DeployToProfile>false</DeployToProfile>
+    <!-- Optional: plugin folder name to deploy into, e.g. Author-AlloyCraftingBazaar if imported via a mod manager. -->
+    <!-- <DeployFolderName>AlloyCraftingBazaar</DeployFolderName> -->
   </PropertyGroup>
 </Project>

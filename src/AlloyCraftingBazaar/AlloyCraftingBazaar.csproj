@@ -27,6 +27,8 @@
     <ProfileDir Condition="'$(ProfileDir)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\RiskOfRain2\profiles\Default</ProfileDir>
     <!-- Set to true in local.props to copy the built DLL into the profile after every build. -->
     <DeployToProfile Condition="'$(DeployToProfile)' == ''">false</DeployToProfile>
+    <!-- Plugin folder to deploy into. Match the folder your mod manager created (Author-ModName). -->
+    <DeployFolderName Condition="'$(DeployFolderName)' == ''">AlloyCraftingBazaar</DeployFolderName>
 
     <Managed>$(GameDir)\Risk of Rain 2_Data\Managed</Managed>
     <BepInExDir>$(ProfileDir)\BepInEx</BepInExDir>
@@ -41,6 +43,8 @@
 
     <!-- Game assemblies. Private=false keeps them out of the output folder. -->
     <Reference Include="$(Managed)\RoR2.dll" Private="false" />
+    <Reference Include="$(Managed)\LegacyResourcesAPI.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.TextMeshPro.dll" Private="false" />
     <Reference Include="$(Managed)\com.unity.multiplayer-hlapi.Runtime.dll" Private="false" />
     <Reference Include="$(Managed)\Unity.Addressables.dll" Private="false" />
     <Reference Include="$(Managed)\Unity.ResourceManager.dll" Private="false" />
@@ -52,8 +56,8 @@
 
   <!-- Optional dev loop: build, then the new DLL is already in the profile. Folder name matches the manager's Author-Name layout. -->
   <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(DeployToProfile)' == 'true'">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\plugins\drago-AlloyCraftingBazaar" />
-    <Message Importance="high" Text="Deployed to $(BepInExDir)\plugins\drago-AlloyCraftingBazaar" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\plugins\$(DeployFolderName)" />
+    <Message Importance="high" Text="Deployed to $(BepInExDir)\plugins\$(DeployFolderName)" />
   </Target>
 
 </Project>
