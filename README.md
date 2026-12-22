@@ -53,7 +53,6 @@ The mod has no automated tests, because it only runs inside the game. A quick ma
 god
 give_lunar 10
 next_stage bazaar
-noclip
 ```
 
 Then use F9 to place the station, give yourself ingredients with `give_item <item> <count>`, and craft. Check that:
