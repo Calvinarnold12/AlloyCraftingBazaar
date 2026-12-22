@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+dist/
+
+# Per-developer paths
+local.props
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Decompiled game code used for reference. Don't commit it: it is copyrighted.
+_decomp/

@@ -1,0 +1,10 @@
+﻿{
+    "name": "AlloyCraftingBazaar",
+    "version_number": "0.1.0",
+    "website_url": "",
+    "description": "Adds the Alloyed Collective Meal Prep crafting station to the Bazaar. 1 lunar coin per craft.",
+    "dependencies": [
+        "bbepis-BepInExPack-5.4.2121",
+        "RiskofThunder-HookGenPatcher-1.2.9"
+    ]
+}

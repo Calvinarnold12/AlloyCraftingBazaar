@@ -1,0 +1,16 @@
+<!--
+  Copy this file to local.props (same folder) and edit the paths. local.props is git-ignored.
+-->
+<Project>
+  <PropertyGroup>
+    <!-- Folder containing "Risk of Rain 2.exe". -->
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\Risk of Rain 2</GameDir>
+
+    <!-- Your Thunderstore Mod Manager profile. It must have BepInExPack, HookGenPatcher and
+         have been launched once, so MMHOOK_RoR2.dll exists under BepInEx\plugins\MMHOOK. -->
+    <ProfileDir>$(APPDATA)\Thunderstore Mod Manager\DataFolder\RiskOfRain2\profiles\Default</ProfileDir>
+
+    <!-- true = copy the DLL into the profile after each build. -->
+    <DeployToProfile>false</DeployToProfile>
+  </PropertyGroup>
+</Project>
