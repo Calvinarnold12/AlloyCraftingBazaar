@@ -32,11 +32,14 @@ New-Item -ItemType Directory $stage -Force | Out-Null
 Copy-Item (Join-Path $root "src\AlloyCraftingBazaar\bin\$Configuration\netstandard2.1\AlloyCraftingBazaar.dll") $stage
 Copy-Item (Join-Path $root 'thunderstore\icon.png') $stage
 Copy-Item (Join-Path $root 'thunderstore\README.md') $stage
+Copy-Item (Join-Path $root 'thunderstore\CHANGELOG.md') $stage
+Copy-Item (Join-Path $root 'LICENSE') $stage
 
 # Write the real version into the manifest copy, leaving the committed file untouched.
 $manifest = Get-Content (Join-Path $root 'thunderstore\manifest.json') -Raw | ConvertFrom-Json
 $manifest.version_number = $version
-$manifest | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $stage 'manifest.json') -Encoding UTF8
+# Write UTF-8 without a byte-order mark. Windows PowerShell's -Encoding UTF8 adds one, which JSON parsers can reject.
+[IO.File]::WriteAllText((Join-Path $stage 'manifest.json'), ($manifest | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding $false))
 
 $zip = Join-Path $root "dist\AlloyCraftingBazaar-$version.zip"
 Remove-Item $zip -ErrorAction SilentlyContinue

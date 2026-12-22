@@ -1,10 +1,10 @@
 ﻿{
     "name": "AlloyCraftingBazaar",
-    "version_number": "0.1.0",
-    "website_url": "",
-    "description": "Adds the Alloyed Collective Meal Prep crafting station to the Bazaar. 1 lunar coin per craft.",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/Calvinarnold12/AlloyCraftingBazaar",
+    "description": "Adds the Alloyed Collective Meal Prep crafting station to the Bazaar. Each craft costs 1 lunar coin (configurable). Requires the Alloyed Collective DLC. Host-only. Compatible with BiggerBazaar.",
     "dependencies": [
-        "bbepis-BepInExPack-5.4.2121",
+        "bbepis-BepInExPack-5.4.2122",
         "RiskofThunder-HookGenPatcher-1.2.9"
     ]
 }

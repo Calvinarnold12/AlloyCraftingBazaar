@@ -36,7 +36,7 @@ namespace AlloyCraftingBazaar
         public const string Name = "AlloyCraftingBazaar";
 
         // Must match <Version> in AlloyCraftingBazaar.csproj. build.ps1 checks this.
-        public const string Version = "0.1.0";
+        public const string Version = "1.0.0";
 
         /// <summary>
         /// Addressables GUID of the DLC3 crafting station, from StreamingAssets/lrapi_returns.json
